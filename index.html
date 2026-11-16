@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-</head><body>
 <title>Terrarium Bistro | Mediterranean Bistro in Tarporley</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Terrarium Bistro, Tarporley. A small, warm world of its own: plates worth sharing, a glass poured properly, and evenings worth lingering over.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -725,6 +723,11 @@ em,.it{font-style:italic}
 .ftr-word .o{color:transparent;-webkit-text-stroke:1px rgba(134,99,44,.42)}
 .ftr-word .f{position:absolute;inset:0;color:var(--gold);clip-path:inset(0 calc(100% - var(--fp,0) * 100%) 0 0);background:linear-gradient(100deg,var(--gold-lo),var(--gold) 30%,var(--brass-lo) 55%,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .ftr-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.6rem calc(1.6rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-2);font-size:.8rem;color:var(--mute)}
+.ftr-legal{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem 2rem;flex-wrap:wrap;padding-block:1.4rem;border-top:1px solid var(--line-2);font-size:.76rem;line-height:1.7;color:var(--mute)}
+.ftr-legal p{margin:0;max-width:62ch}
+.ftr-legal nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.ftr-legal a{color:var(--cream-2);border-bottom:1px solid var(--line);transition:color .3s}
+.ftr-legal a:hover{color:var(--gold)}
 .ftr-base button{font:500 .62rem/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--cream-2);display:flex;gap:.6rem;align-items:center}
 
 /* toast */
@@ -983,6 +986,8 @@ em,.it{font-style:italic}
 .hdr.on-photo .burger{background:rgba(9,7,5,.22);border-color:rgba(226,198,142,.6)}
 @media (prefers-reduced-motion:reduce){.h-light,.h-light::after,.hero .btn::after{animation:none}.h-arch-win,.hero-copy{transform:none;opacity:1}}
 </style>
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="mono" viewBox="0 0 100 112">
@@ -1450,10 +1455,10 @@ em,.it{font-style:italic}
             <div class="f"><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
             <div class="f"><label for="bPhone">Mobile</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err"></span></div>
             <div class="f f--full"><span class="lbl">Is it a special occasion?</span><div class="occ" id="bOcc"></div></div>
-            <div class="f f--full"><label for="bNotes">Anything we should know?</label><textarea id="bNotes" name="notes" placeholder="Allergies, high chair, a quiet corner…"></textarea></div>
+            <div class="f f--full"><label for="bNotes">Anything we should know?</label><textarea id="bNotes" name="notes" placeholder="Allergies, high chair, a quiet corner…"></textarea><small style="display:block;margin-top:.45rem;font-size:.76rem;line-height:1.5;color:var(--mute)">If you share allergies or health needs, you agree to us using them to prepare your visit safely.</small></div>
             <label class="check f--full"><input type="checkbox" id="bNews"> Send me news of new menus and events at Terrarium. You can unsubscribe at any time.</label>
             <input type="text" id="bHoney" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <p class="f--full" id="bConfirmNote" style="margin:0;font-size:.8rem;color:var(--mute)">Your table is confirmed instantly. We use your details only to manage your booking.</p>
+            <p class="f--full" id="bConfirmNote" style="margin:0;font-size:.8rem;color:var(--mute)">Your table is confirmed instantly. We use your details only to manage your booking. <a href="privacy.html" style="color:var(--gold)">Privacy policy</a></p>
             <div class="big-note f--full" id="bDepTerms" hidden style="margin-top:0"></div>
             <div class="big-note f--full" id="bSendErr" role="alert" hidden></div>
           </div>
@@ -1525,6 +1530,7 @@ em,.it{font-style:italic}
           <div id="vPayBox">
             <button class="btn btn--solid" type="button" id="vPay" style="width:100%">Pay £50 securely</button>
             <p class="vbuy-note" id="vPayNote">You pay on Stripe's secure card page and come straight back here to your voucher.</p>
+            <p class="vbuy-note" style="margin-top:.5rem">By paying you agree to our <a href="terms.html#vouchers">voucher terms</a>. Changed your mind? Cancel within 14 days for a refund.</p>
             <span class="err" id="vPayErr" role="alert" style="font-size:.82rem;color:var(--err)"></span>
           </div>
         </div>
@@ -1557,7 +1563,7 @@ em,.it{font-style:italic}
     <div class="terms">
       <div data-r="up"><h4>One of a kind</h4><p>Each voucher has its own number, and its gold pattern is generated from that number, so no two look the same.</p></div>
       <div data-r="up" style="--rd:.1s"><h4>Valid for 12 months</h4><p>Use it against food and drink at Terrarium Bistro within a year of purchase. Quote the voucher number when you book or pay.</p></div>
-      <div data-r="up" style="--rd:.2s"><h4>The small print</h4><p>Vouchers cannot be exchanged for cash. Keep your voucher number safe: it is what we check when you redeem.</p></div>
+      <div data-r="up" style="--rd:.2s"><h4>The small print</h4><p>Vouchers cannot be exchanged for cash. Keep your voucher number safe: it is what we check when you redeem. Changed your mind? Cancel within 14 days for a full refund. <a href="terms.html#vouchers" style="color:var(--gold);border-bottom:1px solid var(--line)">Full voucher terms</a></p></div>
     </div>
   </section>
 </section>
@@ -1616,6 +1622,7 @@ em,.it{font-style:italic}
     <div><h4>Explore</h4><a href="#about" data-link>Our story</a><a href="#menu" data-link>Menu</a><a href="#gallery" data-link>Gallery</a><a href="#vouchers" data-link>Gift vouchers</a><a href="#book" data-link>Book a table</a><a href="#contact" data-link>Contact</a></div>
   </div>
   <div class="ftr-word" id="ftrWord" aria-hidden="true"><span class="o">Terrarium</span><span class="f">Terrarium</span></div>
+  <div class="wrap ftr-legal"><p>Terrarium Bistro is a trading name of Terrarium Bistro Bar Tarporley Ltd. Registered in England and Wales, company no. 17361165. Registered office: Office 2, Parade Enterprise Centre, Chester CH1 5HN.</p><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="terms.html#vouchers">Voucher terms</a></nav></div>
   <div class="wrap ftr-base"><span>© 2026 Terrarium Bistro &middot; Tarporley, Cheshire</span><button type="button" id="toTop">Back to top <span aria-hidden="true">↑</span></button></div>
 </footer>
 
@@ -2410,7 +2417,7 @@ const Book = {
     note.hidden = !dep;
     if (dep) note.innerHTML = `<b style="color:var(--cream);font-weight:500">A deposit of £${k.depositPerHead} per guest is required for parties of ${k.depositFrom} or more.</b><br>For ${B.guests} guests, a deposit of £${dep} is payable by card at the time of booking. ${rule}`;
     $('#bDepTerms').hidden = !dep;
-    $('#bConfirmNote').textContent = dep ? 'Your table will be held for 30 minutes while the deposit is paid, and confirmed as soon as payment is received. We use your details only to manage your booking.' : 'Your table is confirmed instantly. We use your details only to manage your booking.';
+    $('#bConfirmNote').innerHTML = (dep ? 'Your table will be held for 30 minutes while the deposit is paid, and confirmed as soon as payment is received.' : 'Your table is confirmed instantly.') + ' We use your details only to manage your booking. <a href="privacy.html" style="color:var(--gold)">Privacy policy</a>' + (dep ? ' &middot; <a href="terms.html#deposits" style="color:var(--gold)">Deposit terms</a>' : '');
     if (dep) $('#bDepTerms').innerHTML = `<b style="color:var(--cream);font-weight:500">Deposit: £${dep}</b> (£${k.depositPerHead} per guest). ${rule}`;
   },
   buildGuests() {
