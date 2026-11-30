@@ -343,6 +343,18 @@ em,.it{font-style:italic}
 .closing .d-xl{max-width:12ch}
 
 /* ---------- MENU BOOK ---------- */
+.mb-menus{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));max-width:1000px;margin:0 auto 2.4rem;border-block:1px solid var(--line-2)}
+.mb-menus button{position:relative;display:grid;justify-items:center;align-content:start;gap:.45rem;padding:1.25rem .7rem 1.35rem;text-align:center;color:var(--cream-2);transition:color .4s var(--ease)}
+.mb-menus button+button{border-left:1px solid var(--line-2)}
+.mb-menus .mm-n{font:italic 400 1rem/1 var(--f-d);color:var(--gold)}
+.mb-menus .mm-t{font:400 clamp(1.4rem,2.5vw,1.9rem)/1 var(--f-d);color:var(--cream);transition:color .4s var(--ease)}
+.mb-menus .mm-s{font:500 .6rem/1.35 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mb-menus button::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .7s var(--ease)}
+.mb-menus button:hover .mm-t{color:var(--gold)}
+.mb-menus button.is-on .mm-t{font-style:italic;color:var(--gold-hi)}
+.mb-menus button.is-on::after{transform:scaleX(1)}
+.mb-menus button:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}
+.mb-chapters[hidden],.mb-ctrl[hidden]{display:none}
 .mb-chapters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.8rem}
 .mb-chapters button{padding:.62rem 1rem;border:1px solid var(--line-2);border-radius:999px;font:500 .66rem/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--cream-2);transition:all .4s var(--ease);white-space:nowrap}
 .mb-chapters button:hover{border-color:var(--line)}
@@ -380,6 +392,10 @@ em,.it{font-style:italic}
 .lb.is-zoom .lb-fig{display:block;overflow:auto;-webkit-overflow-scrolling:touch}
 .lb.is-zoom .lb-fig img{max-height:none;width:min(1100px,max(100%,190vw));max-width:none;margin-inline:auto;cursor:zoom-out}
 @media (max-width:560px){
+  .mb-menus{grid-template-columns:repeat(min(var(--n,4),2),minmax(0,1fr));margin-bottom:1.8rem}
+  .mb-menus button{padding:1rem .5rem 1.1rem}
+  .mb-menus button:nth-child(odd){border-left:0}
+  .mb-menus button:nth-child(n+3){border-top:1px solid var(--line-2)}
   .mb-chapters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:calc(var(--gl) * -1);padding-inline:var(--gl)}
   .mb-chapters::-webkit-scrollbar{display:none}
   .mb-chapters button{flex:none}
@@ -1074,10 +1090,10 @@ em,.it{font-style:italic}
         <div class="dishes-aside"><p class="lead" data-r="up">Ottoman, Spanish, Italian and British plates, cooked for sharing and lingering over.</p><a class="link-line" href="#menu" data-link data-r="fade">Open the menu book</a><div class="dishes-prog" aria-hidden="true"><i id="dishesProg"></i></div></div>
       </div>
       <div class="dishes-track" id="dishesTrack">
-        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/lamb-shank.jpg" alt="Ottoman lamb shank on spiced rice" loading="lazy" style="object-position:50% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Ottoman Lamb Shank</h3><p>Slow-cooked lamb shank with mash.</p></article>
-        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/pork-belly.jpg" alt="Classic pork belly with mash and greens" loading="lazy" style="object-position:35% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Classic Pork Belly</h3><p>Pork belly with mash, greens and apple.</p></article>
+        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/lamb-shank.jpg" alt="Braised lamb shank" loading="lazy" style="object-position:50% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Braised Lamb Shank</h3><p>Lamb shank with mash, seasonal vegetables and espagnole sauce.</p></article>
+        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/pork-belly.jpg" alt="Classic pork belly with mash and greens" loading="lazy" style="object-position:35% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Pork Belly</h3><p>Slow-roasted pork belly with mash, apple purée and gravy.</p></article>
         <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/salmon.jpg" alt="Seared salmon with salad leaves" loading="lazy" style="object-position:50% 52%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Nordic &amp; Mediterranean Salmon</h3><p>Two coastlines on one plate.</p></article>
-        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/ribeye.jpg" alt="Ribeye steak on a board with sea salt" loading="lazy" style="object-position:62% 50%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Classic Ribeye Steak</h3><p>Ribeye with fries, cheese sauce and watercress.</p></article>
+        <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/ribeye.jpg" alt="Ribeye steak on a board with sea salt" loading="lazy" style="object-position:62% 50%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Classic Ribeye Steak</h3><p>Grilled ribeye with fries, cheese sauce and tenderstem broccoli.</p></article>
         <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/truffle-fettuccine.jpg" alt="Fettuccine with shaved black truffle" loading="lazy" style="object-position:55% 66%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Main</span><h3>Wild Mushroom Truffle Fettuccine</h3><p>Fettuccine with wild mushrooms and truffle.</p></article>
         <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/gambas.jpg" alt="Gambas pil pil in a clay dish" loading="lazy" style="object-position:55% 55%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Tapas</span><h3>Gambas Pil Pil</h3><p>Prawns in garlic and chilli, with mushrooms and spring onion.</p></article>
         <article class="dish"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="dish-img"><img src="img/padron.jpg" alt="Blistered padron peppers" loading="lazy" style="object-position:40% 55%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><span class="eyebrow">Tapas</span><h3>Padron Peppers</h3><p>Blistered peppers with sea salt.</p></article>
@@ -1267,7 +1283,7 @@ em,.it{font-style:italic}
     <div class="courses">
       <article class="course" data-r="up"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="arch" data-r="clip"><img src="img/benedict.jpg" alt="Eggs Benedict" loading="lazy" style="object-position:50% 50%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><div class="course-n"><b>i.</b><i></i></div><h3>Breakfast</h3><p>Terrarium Benedict and a proper cappuccino to start the day.</p></article>
       <article class="course" data-r="up" style="--rd:.1s"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="arch" data-r="clip" style="--rd:.1s"><img src="img/padron.jpg" alt="Padron peppers" loading="lazy" style="object-position:40% 55%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><div class="course-n"><b>ii.</b><i></i></div><h3>Small plates</h3><p>Padron peppers, gambas pil pil, creamy mushrooms. Order a few and share.</p></article>
-      <article class="course" data-r="up" style="--rd:.2s"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="arch" data-r="clip" style="--rd:.2s"><img src="img/pork-belly.jpg" alt="Classic pork belly" loading="lazy" style="object-position:35% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><div class="course-n"><b>iii.</b><i></i></div><h3>Mains</h3><p>Ottoman lamb shank, classic pork belly, ribeye with cheese sauce.</p></article>
+      <article class="course" data-r="up" style="--rd:.2s"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="arch" data-r="clip" style="--rd:.2s"><img src="img/pork-belly.jpg" alt="Classic pork belly" loading="lazy" style="object-position:35% 45%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><div class="course-n"><b>iii.</b><i></i></div><h3>Mains</h3><p>Braised lamb shank, slow-roasted pork belly, ribeye with cheese sauce.</p></article>
       <article class="course" data-r="up" style="--rd:.3s"><div class="terra"><i class="t-knob" aria-hidden="true"></i><div class="arch" data-r="clip" style="--rd:.3s"><img src="img/tiramisu.jpg" alt="Tiramisu" loading="lazy" style="object-position:50% 66%"><i class="t-glass" aria-hidden="true"></i></div><i class="t-base" aria-hidden="true"></i></div><div class="course-n"><b>iv.</b><i></i></div><h3>Something sweet</h3><p>Tiramisu or lemon tart, and one more coffee.</p></article>
     </div>
   </section>
@@ -1287,22 +1303,23 @@ em,.it{font-style:italic}
         <div class="crumb" data-r="fade"><span class="numeral">I.</span><span class="eyebrow">The menu</span></div>
         <h1 class="d-xl" data-r="words">Turn the <em class="shimmer">pages.</em></h1>
       </div>
-      <p class="lead" data-r="up" style="--rd:.3s">Breakfast, tapas, dinner and Sunday lunch, plus our festive menu from 30 November to 24 December.</p>
+      <p class="lead" data-r="up" style="--rd:.3s">Breakfast, tapas, dinner and Sunday lunch, our wine list and bar, and this season&rsquo;s festive and Christmas Day menus.</p>
     </div>
   </div>
   <section class="wrap" style="padding-bottom:clamp(5rem,10vw,8rem)" aria-label="Menu book">
+    <div class="mb-menus" id="mbMenus" role="tablist" aria-label="Choose a menu" data-r="fade"></div>
     <div class="mb-chapters" id="mbChapters" role="group" aria-label="Jump to a section" data-r="fade"></div>
     <div class="mb-stage" id="mbStage" data-r="up" data-cursor="Read">
       <div class="mb-book" id="mbBook"><div class="mb-l"></div><div class="mb-r"></div></div>
     </div>
     <div class="mb-ctrl">
       <button class="circ" id="mbPrev" type="button" aria-label="Previous page" data-magnetic><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button>
-      <span class="mb-count" id="mbCount" aria-live="polite">Page 1 of 14</span>
+      <span class="mb-count" id="mbCount" aria-live="polite">Page 1 of 12</span>
       <button class="circ" id="mbNext" type="button" aria-label="Next page" data-magnetic><svg><use href="#arr"/></svg></button>
     </div>
     <div class="mb-foot">
       <p class="mb-hint">Swipe or use the arrows to turn the page. Tap a page to read it full size.</p>
-      <div class="mb-actions"><a class="btn" id="mbPdf" href="menu/Terrarium-Bistro-Menu.pdf" download>Download the menu (PDF)</a><a class="btn btn--solid" href="#book" data-link>Book your table <svg class="arr"><use href="#arr"/></svg></a></div>
+      <div class="mb-actions"><a class="btn" id="mbPdf" href="menu/Terrarium-Bistro-Menu.pdf" download="Terrarium-Bistro-Food-Menu.pdf">Download the food menu (PDF)</a><a class="btn btn--solid" href="#book" data-link>Book your table <svg class="arr"><use href="#arr"/></svg></a></div>
     </div>
     <p class="mb-allergy">Please tell our team about any allergies or dietary requirements before you order.</p>
   </section>
@@ -1854,12 +1871,14 @@ const Curtain = {
   }
 };
 async function go(n, push = true) {
+  const mk = menuKey(n); if (mk) n = 'menu';
   if (!PAGES.includes(n)) n = 'home';
   if (Router.busy) return;
   if (root.classList.contains('menu-open')) setMenu(false);
+  if (mk) MenuBook.select(mk, n === Router.cur);
   if (n === Router.cur) { scrollToY(0); return; }
   Router.busy = true;
-  if (push) { try { history.pushState(null, '', '#' + n); } catch (e) {} }
+  if (push) { try { history.pushState(null, '', '#' + (mk || n)); } catch (e) {} }
   const from = Router.cur;
   if (!RM) await Curtain.in(LABELS[n]);
   if (hooks.leave[from]) hooks.leave[from]();
@@ -1882,7 +1901,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-scrollto]');
   if (s) { e.preventDefault(); const t = $(s.dataset.scrollto); if (t) scrollToY(t.getBoundingClientRect().top + scrollY); }
 });
-addEventListener('popstate', () => { const n = (location.hash || '#home').slice(1); if (PAGES.includes(n) && n !== Router.cur) go(n, false); });
+addEventListener('popstate', () => { const n = (location.hash || '#home').slice(1); if (menuKey(n)) { go(n, false); return; } if (PAGES.includes(n) && n !== Router.cur) go(n, false); });
 $('#toTop').addEventListener('click', () => scrollToY(0));
 
 /* =====================================================================
@@ -1891,7 +1910,7 @@ $('#toTop').addEventListener('click', () => scrollToY(0));
 const HERO = [
   { img: 'white-wine', pos: '58% 55%', k: 'The Terrarium table', t: 'A moment, beautifully made.' },
   { img: 'truffle-fettuccine', pos: '55% 66%', k: 'From the kitchen', t: 'Wild mushroom truffle fettuccine.' },
-  { img: 'pork-belly', pos: '35% 45%', k: 'Slow and golden', t: 'Classic pork belly, mash and greens.' },
+  { img: 'pork-belly', pos: '35% 45%', k: 'Slow and golden', t: 'Slow-roasted pork belly and mash.' },
   { img: 'bolognese', pos: '50% 50%', k: 'Pasta, properly', t: 'Spaghetti al ragu bolognese.' },
   { img: 'salmon', pos: '50% 52%', k: 'Two coastlines', t: 'Nordic & Mediterranean salmon.' },
   { img: 'tiramisu', pos: '50% 66%', k: 'The last word', t: 'Tiramisu, and one more coffee.' }
@@ -2079,7 +2098,7 @@ const GALLERY = [
   { img: 'tiramisu', t: 'Tiramisu', c: 'morning', pos: '50% 66%' },
   { img: 'cappuccino', t: 'Cappuccino', c: 'pour', pos: '45% 55%' },
   { img: 'salmon', t: 'Nordic & Mediterranean Salmon', c: 'mains', pos: '50% 52%' },
-  { img: 'lamb-shank', t: 'Ottoman Lamb Shank', c: 'mains', pos: '50% 45%' },
+  { img: 'lamb-shank', t: 'Braised Lamb Shank', c: 'mains', pos: '50% 45%' },
   { img: 'creamy-mushrooms', t: 'Creamy Mushrooms', c: 'small', pos: '34% 48%' },
   { img: 'padron', t: 'Padron Peppers', c: 'small', pos: '40% 55%' },
   { img: 'benedict', t: 'Terrarium Benedict', c: 'morning', pos: '50% 50%' },
@@ -2937,17 +2956,30 @@ revealHooks.push(el => {
 /* =====================================================================
    MENU BOOK (page-turning)
    ===================================================================== */
-const MENU = {
-  count: 14, pdf: 'menu/Terrarium-Bistro-Menu.pdf',
-  chapters: [['Cover', 1], ['Our story', 2], ['Breakfast', 3], ['Tapas', 5], ['Mains', 7], ['Pasta & sides', 9], ['Desserts', 10], ['Sunday lunch', 11], ['Christmas', 12], ['Find us', 14]],
-  titles: ['Cover', 'Our story', 'Slow mornings', 'Breakfast & brunch', 'Made to share', 'Tapas & sharing', 'From field to fire', 'Mains & steaks', 'Pasta, salads & sides', 'Desserts & little ones', 'Sunday lunch', 'Merry Christmas', 'Festive menu', 'Stay in touch']
+// Four menus share one page-turning book. Seasonal menus hide themselves the day after "until".
+const MENUS = {
+  food: { name: 'Food', sub: 'Breakfast to dinner', file: 'food', count: 12, pdf: 'menu/Terrarium-Bistro-Menu.pdf', save: 'Terrarium-Bistro-Food-Menu.pdf', dl: 'Download the food menu (PDF)',
+    chapters: [['Cover', 1], ['Our story', 2], ['Breakfast', 3], ['Tapas', 5], ['Mains', 7], ['Pasta & sides', 9], ['Desserts', 10], ['Sunday lunch', 11], ['Find us', 12]],
+    titles: ['Cover', 'Our story', 'Slow mornings', 'Breakfast & brunch', 'Made to share', 'Tapas & sharing', 'From field to fire', 'Mains & steaks', 'Pasta, salads & sides', 'Desserts & little ones', 'Sunday lunch', 'Stay in touch'] },
+  drinks: { name: 'Drinks', sub: 'Wine list & bar', file: 'drinks', count: 2, cover: false, pdf: 'menu/Terrarium-Bistro-Drinks-Menu.pdf', save: 'Terrarium-Bistro-Drinks-Menu.pdf', dl: 'Download the drinks menu (PDF)',
+    chapters: [['The wine list', 1], ['From the bar', 2]], titles: ['The wine list', 'From the bar'] },
+  festive: { name: 'Festive', sub: '30 Nov &ndash; 24 Dec', until: '2026-12-24', file: 'festive', count: 1, pdf: 'menu/Terrarium-Bistro-Festive-Menu.pdf', save: 'Terrarium-Bistro-Festive-Menu.pdf', dl: 'Download the festive menu (PDF)',
+    chapters: [], titles: ['Festive menu, 30 November to 24 December'] },
+  christmas: { name: 'Christmas Day', sub: 'Friday 25 December', until: '2026-12-25', file: 'christmas', count: 1, pdf: 'menu/Terrarium-Bistro-Christmas-Day-Menu.pdf', save: 'Terrarium-Bistro-Christmas-Day-Menu.pdf', dl: 'Download the Christmas Day menu (PDF)',
+    chapters: [], titles: ['Christmas Day menu, six courses'] }
 };
-const pageSrc = n => `menu/page-${String(n).padStart(2, '0')}.jpg`;
+const MENU_KEYS = (() => { const d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return Object.keys(MENUS).filter(k => !MENUS[k].until || t <= MENUS[k].until); })();
+const menuKey = h => (MENU_KEYS.includes(h) && h !== 'food' ? h : null); // #drinks, #festive, #christmas open that menu
+let MENU = MENUS.food;
+const pageSrc = n => `menu/${MENU.file}-${String(n).padStart(2, '0')}.jpg`;
 const MenuBook = {
   el: $('#mbBook'), stage: $('#mbStage'), mode: null, pos: 0, busy: false,
   init() {
     this.L = $('.mb-l', this.el); this.R = $('.mb-r', this.el);
-    $('#mbChapters').innerHTML = MENU.chapters.map(([t, n]) => `<button type="button" data-p="${n}">${esc(t)}</button>`).join('');
+    const mm = $('#mbMenus'); mm.style.setProperty('--n', MENU_KEYS.length);
+    mm.innerHTML = MENU_KEYS.map((k, i) => `<button type="button" role="tab" data-m="${k}" aria-selected="false" aria-controls="mbStage"><span class="mm-n">${['i', 'ii', 'iii', 'iv'][i]}.</span><span class="mm-t">${esc(MENUS[k].name)}</span><span class="mm-s">${MENUS[k].sub}</span></button>`).join('');
+    mm.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; this.select(b.dataset.m); try { history.replaceState(null, '', '#' + (b.dataset.m === 'food' ? 'menu' : b.dataset.m)); } catch (_) {} });
+    this.apply('food');
     $('#mbChapters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.jump(+b.dataset.p); });
     $('#mbPrev').addEventListener('click', () => this.turn(-1));
     $('#mbNext').addEventListener('click', () => this.turn(1));
@@ -2961,8 +2993,25 @@ const MenuBook = {
     $('#mbPdf').addEventListener('click', e => this.download(e));
     this.layout(true);
   },
-  spreads() { const s = [[null, 1]]; for (let n = 2; n <= MENU.count; n += 2) s.push([n, n + 1 <= MENU.count ? n + 1 : null]); return s; },
-  spreadIndexOf(n) { return n <= 1 ? 0 : Math.floor(n / 2); },
+  apply(k) {
+    MENU = MENUS[k]; this.key = k;
+    $('#mbChapters').innerHTML = MENU.chapters.map(([t, n]) => `<button type="button" data-p="${n}">${esc(t)}</button>`).join('');
+    const a = $('#mbPdf'); a.href = MENU.pdf; a.setAttribute('download', MENU.save); a.textContent = MENU.dl;
+    $$('#mbMenus button').forEach(b => { const on = b.dataset.m === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+  },
+  select(k, anim = true) {
+    if (!MENU_KEYS.includes(k)) k = 'food';
+    if (k === this.key) return;
+    const swap = () => { this.apply(k); this.pos = 0; this.render(); };
+    if (!anim || RM || this.busy) { swap(); return; }
+    this.busy = true;
+    this.el.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+      swap();
+      this.el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => { this.busy = false; };
+    };
+  },
+  spreads() { const s = []; let n = 1; if (MENU.cover !== false) { s.push([null, 1]); n = 2; } for (; n <= MENU.count; n += 2) s.push([n, n + 1 <= MENU.count ? n + 1 : null]); return s; },
+  spreadIndexOf(n) { return MENU.cover === false ? Math.floor((n - 1) / 2) : n <= 1 ? 0 : Math.floor(n / 2); },
   currentPages() { if (!this.mode) return [1]; if (this.mode === 'single') return [this.pos + 1]; return this.spreads()[this.pos].filter(Boolean); },
   max() { return this.mode === 'spread' ? this.spreads().length - 1 : MENU.count - 1; },
   layout(force) {
@@ -2987,6 +3036,8 @@ const MenuBook = {
     const p = this.currentPages(), last = p[p.length - 1];
     $('#mbCount').textContent = p.length > 1 ? `Pages ${p[0]}–${last} of ${MENU.count}` : `Page ${p[0]} of ${MENU.count}`;
     $('#mbPrev').disabled = this.pos === 0; $('#mbNext').disabled = this.pos === this.max();
+    const still = this.max() === 0; $('.mb-ctrl').hidden = still; $('#mbChapters').hidden = still || MENU.chapters.length < 2;
+    $('.mb-hint').textContent = still ? (MENU.count > 1 ? 'Tap a page to read it full size.' : 'Tap the page to read it full size.') : 'Swipe or use the arrows to turn the page. Tap a page to read it full size.';
     let on = null; MENU.chapters.forEach(([, n]) => { if (n <= last) on = n; });
     $$('#mbChapters button').forEach(b => { const a = +b.dataset.p === on; b.classList.toggle('is-on', a); b.setAttribute('aria-pressed', a); });
     const strip = $('#mbChapters'), act = $('.is-on', strip);
@@ -3026,13 +3077,13 @@ const MenuBook = {
       this.el.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: RM ? 1 : 420, fill: 'forwards' }).onfinish = () => { this.busy = false; };
     };
   },
-  read(n) { LB.open(n - 1, Array.from({ length: MENU.count }, (_, i) => ({ src: pageSrc(i + 1), t: MENU.titles[i], cat: 'Menu · tap the page to zoom', zoom: true }))); },
+  read(n) { LB.open(n - 1, Array.from({ length: MENU.count }, (_, i) => ({ src: pageSrc(i + 1), t: MENU.titles[i], cat: (MENU.name === 'Christmas Day' ? 'Christmas Day' : MENU.name) + ' menu · tap the page to zoom', zoom: true }))); },
   async download(e) {
     if (!(window.claude && typeof window.claude.use === 'function')) return; // a normal website downloads through the link
     e.preventDefault();
     let dl = null; try { dl = await window.claude.use('downloads'); } catch (_) {}
     if (!dl) { toast('Downloading is not available in this preview'); return; }
-    try { const blob = await (await fetch(MENU.pdf)).blob(); await dl.save({ filename: 'Terrarium-Bistro-Menu.pdf', data: blob }); toast('Menu saved'); }
+    try { const blob = await (await fetch(MENU.pdf)).blob(); await dl.save({ filename: MENU.save, data: blob }); toast('Menu saved'); }
     catch (err) { if (!err || err.code !== 'declined') toast('Downloading is not available here'); }
   }
 };
@@ -3192,7 +3243,7 @@ function loop(t) {
 
 /* ---------------------------------------------------------- boot */
 bindCfg(); buildDoors(); Hero.build(); Book.init(); Voucher.init(); Cursor.init(); magnetic(); Dust.init(); Flora.init();
-let first = (location.hash || '#home').slice(1); if (!PAGES.includes(first)) first = 'home';
+let first = (location.hash || '#home').slice(1); if (menuKey(first)) { MenuBook.select(first, false); first = 'menu'; } if (!PAGES.includes(first)) first = 'home';
 activate(first); layout();
 requestAnimationFrame(loop);
 runIntro(first);
