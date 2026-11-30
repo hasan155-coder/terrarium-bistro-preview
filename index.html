@@ -3037,15 +3037,16 @@ const MENUS = {
     titles: ['Cover', 'Our story', 'Slow mornings', 'Breakfast & brunch', 'Made to share', 'Tapas & sharing', 'From field to fire', 'Mains & steaks', 'Pasta, salads & sides', 'Desserts & little ones', 'Sunday lunch', 'Stay in touch'] },
   drinks: { name: 'Drinks', sub: 'Wine list & bar', file: 'drinks', count: 2, cover: false, pdf: 'menu/Terrarium-Bistro-Drinks-Menu.pdf', save: 'Terrarium-Bistro-Drinks-Menu.pdf', dl: 'Download the drinks menu (PDF)',
     chapters: [['The wine list', 1], ['From the bar', 2]], titles: ['The wine list', 'From the bar'] },
-  festive: { name: 'Festive', sub: '30 Nov &ndash; 24 Dec', until: '2026-12-24', file: 'festive', count: 1, pdf: 'menu/Terrarium-Bistro-Festive-Menu.pdf', save: 'Terrarium-Bistro-Festive-Menu.pdf', dl: 'Download the festive menu (PDF)',
-    chapters: [], titles: ['Festive menu, 30 November to 24 December'] },
+  festive: { name: 'Festive', sub: '2 &ndash; 24 December', until: '2026-12-24', file: 'festive', count: 1, pdf: 'menu/Terrarium-Bistro-Festive-Menu.pdf', save: 'Terrarium-Bistro-Festive-Menu.pdf', dl: 'Download the festive menu (PDF)',
+    chapters: [], titles: ['Festive menu, 2 to 24 December'] },
   christmas: { name: 'Christmas Day', sub: 'Friday 25 December', until: '2026-12-25', file: 'christmas', count: 1, pdf: 'menu/Terrarium-Bistro-Christmas-Day-Menu.pdf', save: 'Terrarium-Bistro-Christmas-Day-Menu.pdf', dl: 'Download the Christmas Day menu (PDF)',
     chapters: [], titles: ['Christmas Day menu, six courses'] }
 };
 const MENU_KEYS = (() => { const d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return Object.keys(MENUS).filter(k => !MENUS[k].until || t <= MENUS[k].until); })();
 const menuKey = h => (MENU_KEYS.includes(h) && h !== 'food' ? h : null); // #drinks, #festive, #christmas open that menu
 let MENU = MENUS.food;
-const pageSrc = n => `menu/${MENU.file}-${String(n).padStart(2, '0')}.jpg`;
+const MENU_V = '2'; // raise when menu files change, so browsers fetch the new ones
+const pageSrc = n => `menu/${MENU.file}-${String(n).padStart(2, '0')}.jpg?v=${MENU_V}`;
 const MenuBook = {
   el: $('#mbBook'), stage: $('#mbStage'), mode: null, pos: 0, busy: false,
   init() {
@@ -3070,7 +3071,7 @@ const MenuBook = {
   apply(k) {
     MENU = MENUS[k]; this.key = k;
     $('#mbChapters').innerHTML = MENU.chapters.map(([t, n]) => `<button type="button" data-p="${n}">${esc(t)}</button>`).join('');
-    const a = $('#mbPdf'); a.href = MENU.pdf; a.setAttribute('download', MENU.save); a.textContent = MENU.dl;
+    const a = $('#mbPdf'); a.href = MENU.pdf + '?v=' + MENU_V; a.setAttribute('download', MENU.save); a.textContent = MENU.dl;
     $$('#mbMenus button').forEach(b => { const on = b.dataset.m === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
   },
   select(k, anim = true) {
