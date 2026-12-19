@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome to the table · Terrarium Bistro, Tarporley</title>
+<meta name="description" content="At your table at Terrarium Bistro, Tarporley: the menu, drinks and wine, booking your next visit, and leaving a review.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F2EBDF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+/* Table page: what the QR on the table card opens. One thumb, five choices, nothing else. */
+.tbl{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));min-height:100svh;display:flex;flex-direction:column}
+.tbl-head{text-align:center;padding:6px 0 26px}
+.tbl-head img{width:54px;height:auto;display:block;margin:0 auto 18px}
+.tbl-head .eb{font:600 .62rem/1 var(--f-b);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.tbl-head h1{font:italic 400 clamp(2.1rem,9.4vw,3rem)/1.04 var(--f-d);text-wrap:balance;color:var(--ink);margin:14px 0 0;letter-spacing:-.005em}
+.opts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.opts li{border-bottom:1px solid var(--line)}
+.opts a{display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:0 12px;padding:19px 2px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.opts a:active{background:var(--bg-2)}
+.opts .n{font:italic 400 1.35rem/1 var(--f-d);color:var(--gold)}
+.opts b{display:block;font:500 1.42rem/1.15 var(--f-d);color:var(--ink)}
+.opts small{display:block;margin-top:4px;font:400 .84rem/1.4 var(--f-b);color:var(--mute)}
+.opts .ar{width:22px;height:22px;color:var(--gold)}
+.opts .ar svg{display:block;width:100%;height:100%}
+.opts li.lead a b{color:var(--ink)}
+.tbl-foot{margin-top:auto;padding-top:28px;text-align:center;font:400 .8rem/1.6 var(--f-b);color:var(--mute)}
+.tbl-foot p{margin:0 0 6px}
+.tbl-foot .wifi{display:inline-block;margin-bottom:14px;padding:8px 14px;border:1px solid var(--line);font-size:.78rem;color:var(--cream-2)}
+.tbl-foot a{color:var(--mute)}
+[data-until][hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="tbl">
+  <header class="tbl-head">
+    <img src="/assets/logo-emblem.png" alt="Terrarium Bistro" width="54" height="57">
+    <div class="eb">Terrarium Bistro · Tarporley</div>
+    <h1>Welcome to the table.</h1>
+  </header>
+
+  <ul class="opts">
+    <li class="lead"><a href="https://search.google.com/local/writereview?placeid=ChIJO2oXYm7vekgR3XwZ3afAzJI" target="_blank" rel="noopener">
+      <span class="n">i.</span><span><b>Leave us a Google review</b><small>Two minutes, and it helps a small bistro get found</small></span>
+      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/menu/">
+      <span class="n">ii.</span><span><b>The menu</b><small>Brunch, tapas, mains and Sunday lunch, with prices</small></span>
+      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/menu/#wine">
+      <span class="n">iii.</span><span><b>Drinks &amp; wine</b><small>The wine list, the bar and soft drinks</small></span>
+      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li data-until="2026-12-25"><a href="/christmas/">
+      <span class="n">iv.</span><span><b>Christmas menus</b><small>Festive menu and Christmas Day</small></span>
+      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/#book">
+      <span class="n">v.</span><span><b>Book your next table</b><small>Pick a day and time in under a minute</small></span>
+      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ul>
+
+  <div class="tbl-foot">
+    <span class="wifi">Wi-Fi: scan the small code on your table card</span>
+    <p>Allergies or dietary needs? Please tell your server before you order.</p>
+    <p>44 High Street, Tarporley · <a href="tel:+441829863469">01829 863469</a></p>
+  </div>
+</main>
+<script>
+/* Seasonal rows hide themselves after their date, and the numerals stay in order. */
+(function () {
+  var d = new Date(), t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  document.querySelectorAll('[data-until]').forEach(function (el) { if (t > el.getAttribute('data-until')) el.hidden = true; });
+  var r = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'], k = 0;
+  document.querySelectorAll('.opts li').forEach(function (li) { if (!li.hidden) li.querySelector('.n').textContent = r[k++]; });
+})();
+</script>
+</body>
+</html>
