@@ -532,6 +532,10 @@ em,.it{font-style:italic}
 .cal button.is-full{text-decoration:line-through;text-decoration-color:rgba(134,99,44,.45)}
 .chips--time .chip.is-full{opacity:.32;text-decoration:line-through;text-decoration-color:var(--gold);cursor:not-allowed}
 .chips--time .chip:disabled:hover{transform:none;border-color:var(--line-2)}
+.held-note{margin:1.4rem 0 1.6rem;padding:1.2rem 1.3rem;border:1px solid var(--line-strong);outline:1px solid var(--line);outline-offset:3px;background:rgba(201,166,107,.09);font-size:.95rem;line-height:1.65;color:var(--cream-2)}
+.held-note .eyebrow{display:block;margin-bottom:.55rem;color:var(--gold)}
+.held-note strong{display:block;margin-bottom:.35rem;font:400 1.35rem/1.25 var(--f-d);color:var(--ink)}
+.held-note a{color:var(--gold);font-weight:600;white-space:nowrap}
 /* times turned off on the tablet: look like any other time; tapping opens the call window */
 .callpop{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));visibility:hidden;transition:visibility 0s .5s}
 .callpop.is-open{visibility:visible;transition:visibility 0s}
@@ -1521,6 +1525,7 @@ em,.it{font-style:italic}
           <svg class="seal" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" pathLength="400"/><path class="s-arch" pathLength="400" d="M35 84V50a20 20 0 0 1 40 0v34"/><path class="s-tick" pathLength="400" d="M44 63l8 8 15-17"/></svg>
           <h2 class="d-lg">Your table is <em class="shimmer">confirmed.</em></h2>
           <p class="body" id="bDoneText"></p>
+          <p class="held-note" id="bDoneHeld"></p>
           <dl class="done-list" id="bDoneList"></dl>
           <p class="mail-note" id="bMailNote" hidden></p>
           <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn--solid" id="bCal" href="#" target="_blank" rel="noopener">Save the date in Google Calendar</a><button class="btn btn--ghost" type="button" id="bAgain">Make another booking</button></div>
@@ -1756,6 +1761,10 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDay = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
 const fmtLong = d => d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+// How long a table is held (the booking system says; two hours by default), in words and as an end time.
+const heldMins = () => (SITE.booking && SITE.booking.duration) || 120;
+const heldWords = (m = heldMins()) => ({ 60: 'one hour', 90: 'one and a half hours', 120: 'two hours', 150: 'two and a half hours', 180: 'three hours' })[m] || `${Math.floor(m / 60)} hours${m % 60 ? ` ${m % 60} minutes` : ''}`;
+const heldUntil = (t, m = heldMins()) => { const [h, mi] = t.split(':').map(Number), x = (h * 60 + mi + m) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
 const fmtDate = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const sameDay = (a, b) => a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -2483,7 +2492,7 @@ const Book = {
     note.hidden = !dep;
     if (dep) note.innerHTML = `<b style="color:var(--cream);font-weight:500">A deposit of £${k.depositPerHead} per guest is required for parties of ${k.depositFrom} or more.</b><br>For ${B.guests} guests, a deposit of £${dep} is payable by card at the time of booking. ${rule}`;
     $('#bDepTerms').hidden = !dep;
-    $('#bConfirmNote').innerHTML = (dep ? 'Your table will be held for 30 minutes while the deposit is paid, and confirmed as soon as payment is received.' : 'Your table is confirmed instantly.') + ' We use your details only to manage your booking. <a href="privacy.html" style="color:var(--gold)">Privacy policy</a>' + (dep ? ' &middot; <a href="terms.html#deposits" style="color:var(--gold)">Deposit terms</a>' : '');
+    $('#bConfirmNote').innerHTML = (dep ? 'Your table will be held for 30 minutes while the deposit is paid, and confirmed as soon as payment is received.' : 'Your table is confirmed instantly.') + ` Tables are reserved for ${heldWords()} from the time of booking.` + ' We use your details only to manage your booking. <a href="privacy.html" style="color:var(--gold)">Privacy policy</a>' + (dep ? ' &middot; <a href="terms.html#deposits" style="color:var(--gold)">Deposit terms</a>' : '');
     if (dep) $('#bDepTerms').innerHTML = `<b style="color:var(--cream);font-weight:500">Deposit: £${dep}</b> (£${k.depositPerHead} per guest). ${rule}`;
   },
   buildGuests() {
@@ -2513,7 +2522,7 @@ const Book = {
       const r = await bookApi('/calendar?guests=' + (B.guests || 1));
       if (req !== this.calReq || !r.ok) return;
       B.live = true; B.days = r.days || {};
-      SITE.booking.daysAhead = r.daysAhead; SITE.booking.minNotice = r.minNotice;
+      SITE.booking.daysAhead = r.daysAhead; SITE.booking.minNotice = r.minNotice; if (r.duration) SITE.booking.duration = r.duration;
       SITE.booking.closedWeekdays = r.closedWeekdays;
       SITE.booking.slots = r.services.map(s => [s.name, s.times]);
       const k = SITE.booking, wasPay = k.payments, changed = r.maxOnline !== k.maxOnline || r.depositFrom !== k.depositFrom || r.depositPerHead !== k.depositPerHead;
@@ -2683,11 +2692,14 @@ const Book = {
     if (!preview && d.emailed) { const n = $('#bMailNote'); n.textContent = `A confirmation email is on its way to ${d.email}.`; n.hidden = false; }
     else if (!preview && !d.duplicate) this.notify(d);
     $('#bDoneText').textContent = `Thank you, ${d.first}. Your table for ${d.guests} on ${fmtLong(d.date)} at ${d.time} is booked. We look forward to welcoming you.`;
-    const rows = [['Name', d.name], ['Guests', d.guests], ['Date', fmtLong(d.date)], ['Time', d.time], ['Occasion', d.occ], ['Reference', `<span class="ref">${d.ref}</span>`]];
+    const held = $('#bDoneHeld');
+    held.innerHTML = `<span class="eyebrow">Please note</span><strong>Your table is reserved for ${esc(heldWords())}, ${esc(d.time)} to ${esc(heldUntil(d.time))}.</strong> Should you wish to stay longer, kindly call the restaurant on <a href="tel:${SITE.phoneIntl}">${esc(SITE.phone)}</a> and we will be pleased to extend your reservation wherever possible.`;
+    const rows = [['Name', d.name], ['Guests', d.guests], ['Date', fmtLong(d.date)], ['Time', `${d.time} to ${heldUntil(d.time)}`], ['Occasion', d.occ], ['Reference', `<span class="ref">${d.ref}</span>`]];
     $('#bDoneList').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${k === 'Reference' ? v : esc(v)}</dd>`).join('');
     const [hh, mm] = d.time.split(':').map(Number);
     const st = `${ymd(d.date).replace(/-/g, '')}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
-    const endH = hh + 2, en = `${ymd(d.date).replace(/-/g, '')}T${String(endH).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
+    const endT = heldUntil(d.time), endD = new Date(d.date); if (endT < d.time) endD.setDate(endD.getDate() + 1);
+    const en = `${ymd(endD).replace(/-/g, '')}T${endT.replace(':', '')}00`;
     $('#bCal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Table at Terrarium Bistro')}&dates=${st}/${en}&ctz=Europe/London&details=${encodeURIComponent(`Table for ${d.guests}. Reference ${d.ref}. To change your booking call ${SITE.phone}.`)}&location=${encodeURIComponent('Terrarium Bistro, ' + SITE.addressLine)}`;
     B.step = 4;
     $$('#bookCard .panel').forEach(p => p.classList.toggle('is-on', +p.dataset.panel === 4));
@@ -2704,7 +2716,7 @@ const Book = {
         body: JSON.stringify({
           _subject: `New booking ${d.ref}: ${d.name}, ${d.guests} ${d.guests === 1 ? 'guest' : 'guests'}, ${fmtDay(d.date)} at ${d.time}`,
           _template: 'table', _captcha: 'false',
-          _autoresponse: `Thank you, ${d.first}. Your table for ${d.guests} at Terrarium Bistro on ${fmtLong(d.date)} at ${d.time} is confirmed. Your reference is ${d.ref}. If your plans change, please call us on ${SITE.phone}. Terrarium Bistro, ${SITE.addressLine}.`,
+          _autoresponse: `Thank you, ${d.first}. Your table for ${d.guests} at Terrarium Bistro on ${fmtLong(d.date)} at ${d.time} is confirmed. Your reference is ${d.ref}. PLEASE NOTE: your table is reserved for ${heldWords()}, from ${d.time} until ${heldUntil(d.time)}. Should you wish to stay longer, kindly call the restaurant on ${SITE.phone} and we will be pleased to extend your reservation wherever possible. If your plans change, please call us on ${SITE.phone}. Terrarium Bistro, ${SITE.addressLine}.`,
           Status: 'Confirmed online (already in the staff booking book)', Reference: d.ref, Name: d.name, email: d.email, Phone: d.phone, Guests: String(d.guests), Date: fmtLong(d.date), Time: d.time, Occasion: d.occ, Requests: d.notes || 'None', 'Newsletter opt-in': d.news ? 'Yes' : 'No'
         })
       });
