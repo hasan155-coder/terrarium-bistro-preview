@@ -532,6 +532,7 @@ em,.it{font-style:italic}
 .cal button.is-full{text-decoration:line-through;text-decoration-color:rgba(134,99,44,.45)}
 .chips--time .chip.is-full{opacity:.32;text-decoration:line-through;text-decoration-color:var(--gold);cursor:not-allowed}
 .chips--time .chip:disabled:hover{transform:none;border-color:var(--line-2)}
+.sit-note{margin:-.4rem 0 1.4rem;padding:.8rem 1rem;border-left:2px solid var(--brass);background:rgba(201,166,107,.08);font-size:.92rem;line-height:1.6;color:var(--cream-2)}
 .held-note{margin:1.4rem 0 1.6rem;padding:1.2rem 1.3rem;border:1px solid var(--line-strong);outline:1px solid var(--line);outline-offset:3px;background:rgba(201,166,107,.09);font-size:.95rem;line-height:1.65;color:var(--cream-2)}
 .held-note .eyebrow{display:block;margin-bottom:.55rem;color:var(--gold)}
 .held-note strong{display:block;margin-bottom:.35rem;font:400 1.35rem/1.25 var(--f-d);color:var(--ink)}
@@ -2538,13 +2539,13 @@ const Book = {
   async slots(fresh) {
     const box = $('#bSlots'), req = ++B.req;
     const head = B.date ? `<p class="body" style="margin:-.6rem 0 1.4rem">${fmtLong(B.date)} · ${B.guests || ''} ${B.guests === 1 ? 'guest' : 'guests'}</p>` : '';
-    B.avail = null; B.call = {};
+    B.avail = null; B.call = {}; B.sit = [];
     if (B.date && B.guests && B.live && !fresh) {
       box.innerHTML = head + '<p class="slot-msg">Checking live availability…</p>';
       try {
         const r = await bookApi(`/slots?date=${ymd(B.date)}&guests=${B.guests}`);
         if (req !== B.req) return;
-        if (r.ok) fresh = r.open ? r.services : [];
+        if (r.ok) { fresh = r.open ? r.services : []; B.sit = r.sittings || []; }
         else if (r.code === 'party_size') fresh = [];
       } catch (e) { if (req !== B.req) return; }
     }
@@ -2560,7 +2561,9 @@ const Book = {
       return `<button type="button" class="chip${B.time === t ? ' is-on' : ''}${full ? ' is-full' : ''}${call ? ' is-call' : ''}" data-t="${t}" ${past || full ? 'disabled' : ''} ${past ? 'style="opacity:.3"' : ''} aria-pressed="${B.time === t}"${full ? ` aria-label="${t}, fully booked"` : call ? ` aria-label="${t}, book by phone" aria-haspopup="dialog"` : ''}>${t}</button>`;
     }).join('')}</div></div>`;
     const any = !B.avail || Object.values(B.avail).some(Boolean) || Object.keys(B.call).length > 0;
-    box.innerHTML = head + (any ? groups.map(([label, times]) => mk(label, times)).join('') : `<div class="big-note">That day is fully booked online. Please choose another date, or call us on <a href="tel:${SITE.phoneIntl}">${esc(SITE.phone)}</a> and we will do our best to fit you in.</div>`);
+    const n = B.sit.length, list = n > 1 ? `${B.sit.slice(0, -1).join(', ')} and ${B.sit[n - 1]}` : B.sit[0];
+    const sit = n && B.date ? `<p class="sit-note">On ${B.date.toLocaleDateString('en-GB', { weekday: 'long' })} evenings we serve dinner in ${({ 2: 'two', 3: 'three' })[n] || n} sittings, at ${list}. Each table is reserved for ${heldWords()}.</p>` : '';
+    box.innerHTML = head + sit + (any ? groups.map(([label, times]) => mk(label, times)).join('') : `<div class="big-note">That day is fully booked online. Please choose another date, or call us on <a href="tel:${SITE.phoneIntl}">${esc(SITE.phone)}</a> and we will do our best to fit you in.</div>`);
   },
   check() {
     let ok = true;
