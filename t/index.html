@@ -35,7 +35,6 @@
 .tbl-foot p{margin:0 0 6px}
 .tbl-foot .wifi{display:inline-block;margin-bottom:14px;padding:8px 14px;border:1px solid var(--line);font-size:.78rem;color:var(--cream-2)}
 .tbl-foot a{color:var(--mute)}
-[data-until][hidden]{display:none}
 </style>
 </head>
 <body>
@@ -56,11 +55,8 @@
     <li><a href="/menu/#wine">
       <span class="n">iii.</span><span><b>Drinks &amp; wine</b><small>The wine list, the bar and soft drinks</small></span>
       <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li data-until="2026-12-25"><a href="/christmas/">
-      <span class="n">iv.</span><span><b>Christmas menus</b><small>Festive menu and Christmas Day</small></span>
-      <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
     <li><a href="/#book">
-      <span class="n">v.</span><span><b>Book your next table</b><small>Pick a day and time in under a minute</small></span>
+      <span class="n">iv.</span><span><b>Book your next table</b><small>Pick a day and time in under a minute</small></span>
       <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
   </ul>
 
@@ -70,14 +66,5 @@
     <p>44 High Street, Tarporley · <a href="tel:+441829863469">01829 863469</a></p>
   </div>
 </main>
-<script>
-/* Seasonal rows hide themselves after their date, and the numerals stay in order. */
-(function () {
-  var d = new Date(), t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  document.querySelectorAll('[data-until]').forEach(function (el) { if (t > el.getAttribute('data-until')) el.hidden = true; });
-  var r = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'], k = 0;
-  document.querySelectorAll('.opts li').forEach(function (li) { if (!li.hidden) li.querySelector('.n').textContent = r[k++]; });
-})();
-</script>
 </body>
 </html>
